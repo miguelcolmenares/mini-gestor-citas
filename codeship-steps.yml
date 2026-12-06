@@ -1,0 +1,13 @@
+# Codeship Pro: pasos del pipeline, en el mismo orden que Jenkins.
+# NOTA: CloudBees retiró Codeship en enero de 2026 (ver codeship-services.yml).
+- name: calidad-de-codigo
+  service: pruebas
+  command: ruff check .
+
+- name: pruebas
+  service: pruebas
+  command: python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=80
+
+- name: prueba-de-humo
+  service: pruebas
+  command: python scripts/prueba_humo.py http://api:8000

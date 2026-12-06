@@ -1,0 +1,21 @@
+# Travis CI: corre el mismo pipeline que Jenkins (scripts/ci.sh) en una
+# máquina Linux de Travis con Docker. Se ejecuta en cada push y Pull Request.
+os: linux
+dist: jammy
+language: minimal
+
+services:
+  - docker
+
+# Solo la rama principal y los Pull Requests, para ahorrar créditos.
+branches:
+  only:
+    - main
+
+script:
+  - bash scripts/ci.sh
+
+notifications:
+  email:
+    on_success: never
+    on_failure: always

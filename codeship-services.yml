@@ -1,0 +1,33 @@
+# Codeship Pro: servicios (contenedores) del pipeline.
+# NOTA: CloudBees retiró Codeship en enero de 2026. Esta configuración se deja
+# como referencia de cómo se integraría el proyecto; el pipeline equivalente
+# corre en GitHub Actions (.github/workflows/ci.yml).
+api:
+  build:
+    image: citas-api
+    dockerfile: Dockerfile
+  environment:
+    DATABASE_URL: postgresql://citas_ci:citas_ci@db:5432/citas
+  depends_on:
+    - db
+
+pruebas:
+  build:
+    image: citas-api-tests
+    dockerfile: Dockerfile.test
+    args:
+      IMAGEN_API: citas-api
+  environment:
+    DATABASE_URL: postgresql://citas_ci:citas_ci@db:5432/citas
+  volumes:
+    - ./scripts:/code/scripts
+  depends_on:
+    - db
+    - api
+
+db:
+  image: postgres:17
+  environment:
+    POSTGRES_USER: citas_ci
+    POSTGRES_PASSWORD: citas_ci
+    POSTGRES_DB: citas
