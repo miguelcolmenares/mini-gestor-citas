@@ -156,3 +156,31 @@ Con el proyecto levantado (`docker compose up -d --build`), la misma prueba de h
 python scripts/prueba_humo.py http://localhost:8000
 ```
 
+
+## Entrega 3: Travis CI, GitHub Actions y Codeship
+
+Los servicios de integración continua en la nube corren el mismo pipeline que Jenkins, con las mismas etapas y en el mismo orden. Para no repetir la lógica, todos llaman a `scripts/ci.sh`, que construye la imagen de la API, valida el `docker-compose.yml`, revisa el código con ruff, levanta un PostgreSQL temporal, corre las pruebas con cobertura mínima del 80 %, hace la prueba de humo del contenedor real y al final borra todo lo que creó.
+
+| Servicio | Archivo | Cuándo se ejecuta | Estado |
+| --- | --- | --- | --- |
+| Jenkins | `Jenkinsfile` | Cada 5 minutos si hay cambios en `main` (pollSCM) | Activo, en el computador local |
+| Travis CI | `.travis.yml` | Cada push a `main` y cada Pull Request | Requiere activar el repositorio en travis-ci.com |
+| GitHub Actions | `.github/workflows/ci.yml` | Cada push a `main` y cada Pull Request | Activo, no requiere configuración |
+| Codeship | `codeship-services.yml`, `codeship-steps.yml` | — | CloudBees retiró Codeship en enero de 2026; la configuración queda como referencia |
+
+### Activar Travis CI
+
+1. Entrar a https://app.travis-ci.com con la cuenta de GitHub del dueño del repositorio.
+2. Autorizar la aplicación de Travis CI para el repositorio `mini-gestor-citas`.
+3. Travis ya no ofrece prueba gratuita: para repositorios públicos se pueden pedir créditos de código abierto escribiendo a support@travis-ci.com con el nombre de la cuenta y los minutos que se necesitan.
+4. Con el plan activo, cada push a `main` ejecuta `.travis.yml`.
+
+### Correr el pipeline de la nube en el computador
+
+Con Docker Desktop abierto:
+
+```bash
+bash scripts/ci.sh
+```
+
+Termina en verde si todo pasa y en rojo (código 1) si falla cualquier etapa. Los reportes de pruebas y cobertura quedan en `reportes/`.
