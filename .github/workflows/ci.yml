@@ -1,0 +1,31 @@
+# GitHub Actions: corre el mismo pipeline que Jenkins (scripts/ci.sh) en una
+# máquina Ubuntu de GitHub con Docker. Se ejecuta en cada push a main y en
+# cada Pull Request. Es el servicio en la nube que reemplaza a Codeship,
+# que CloudBees retiró en enero de 2026.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  integracion:
+    name: Construir y probar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Pipeline de integración continua
+        run: bash scripts/ci.sh
+
+      - name: Guardar reportes de pruebas y cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes
+          path: reportes/
+          if-no-files-found: ignore
