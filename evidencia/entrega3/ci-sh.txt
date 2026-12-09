@@ -1,0 +1,161 @@
+
+===== 1. Verificar herramientas =====
+Docker version 29.10.1, build c48360f
+d4c1557 Merge pull request #5 from miguelcolmenares/entrega-3-travis-codeship
+
+===== 2. Construir imagen de la API =====
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 309B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 88B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 12.70kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /code
+#6 CACHED
+
+#7 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [5/5] COPY app ./app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:feb436390cdf8202edde562580aa772749932fa3f699cd6999fd7731d9374150 done
+#10 exporting config sha256:41c38eb1f43efc14c09e27a252ed34cb861ca01068c79b001b8021e24147f3f4 done
+#10 exporting attestation manifest sha256:f9f4b8e74ebee30d0f85056d51cc901f6e6bcc4d9dbe1fb0b3d11ea6d1af576c done
+#10 exporting manifest list sha256:d394590490fc96cd40b9ad42c3b7482a3f3abef10e06ddb469cfd23d5bbe54a0 done
+#10 naming to docker.io/library/citas-api:ci-local done
+#10 unpacking to docker.io/library/citas-api:ci-local done
+#10 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jbcaq4grqog7af04a7bwidao5
+
+===== 3. Validar docker-compose.yml =====
+
+===== 4. Calidad de código (ruff) =====
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.test
+#1 transferring dockerfile: 686B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/citas-api:ci-local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 88B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 5.50kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/citas-api:ci-local@sha256:d394590490fc96cd40b9ad42c3b7482a3f3abef10e06ddb469cfd23d5bbe54a0
+#5 resolve docker.io/library/citas-api:ci-local@sha256:d394590490fc96cd40b9ad42c3b7482a3f3abef10e06ddb469cfd23d5bbe54a0 done
+#5 DONE 0.0s
+
+#6 [3/5] RUN pip install --no-cache-dir -r requirements-test.txt
+#6 CACHED
+
+#7 [4/5] COPY ruff.toml ./
+#7 CACHED
+
+#8 [2/5] COPY requirements-test.txt requirements.txt ./
+#8 CACHED
+
+#9 [5/5] COPY tests ./tests
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:98af1211accb8e2d2052c7e99d5487749f54764773bd0875b7d00270eccafd1f done
+#10 exporting config sha256:cf089fc8f5aad54071c3331d339e86a2fac895ff1892a067b610da4e279c7587 done
+#10 exporting attestation manifest sha256:072425c1e8f31cd3d4e51f0993cc4589391de14d5b1168acb4a5962c181805f7 done
+#10 exporting manifest list sha256:2dcf7e69f40bbfb41db8df9c6891f17fd1273c658c5a432ed0ea526ec4d91583 done
+#10 naming to docker.io/library/citas-api-tests:ci-local done
+#10 unpacking to docker.io/library/citas-api-tests:ci-local
+#10 unpacking to docker.io/library/citas-api-tests:ci-local 0.2s done
+#10 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/5n885ia6uh8s025wdnnw6qc9u
+All checks passed!
+
+===== 4b. Levantar base de datos de prueba =====
+PostgreSQL listo
+/var/run/postgresql:5432 - accepting connections
+
+===== 5. Pruebas =====
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /code
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 18 items
+
+tests/test_api.py::test_health_responde_ok PASSED                        [  5%]
+tests/test_api.py::test_crear_cita_la_guarda_en_la_base_de_datos PASSED  [ 11%]
+tests/test_api.py::test_listar_citas_incluye_la_cita_creada PASSED       [ 16%]
+tests/test_api.py::test_cita_que_no_existe_devuelve_404 PASSED           [ 22%]
+tests/test_api.py::test_no_deja_crear_cita_sin_nombre PASSED             [ 27%]
+tests/test_validaciones.py::test_rechaza_cita_con_datos_invalidos[cambios0] PASSED [ 33%]
+tests/test_validaciones.py::test_rechaza_cita_con_datos_invalidos[cambios1] PASSED [ 38%]
+tests/test_validaciones.py::test_rechaza_cita_con_datos_invalidos[cambios2] PASSED [ 44%]
+tests/test_validaciones.py::test_rechaza_cita_con_datos_invalidos[cambios3] PASSED [ 50%]
+tests/test_validaciones.py::test_rechaza_cita_sin_campo_obligatorio[nombre] PASSED [ 55%]
+tests/test_validaciones.py::test_rechaza_cita_sin_campo_obligatorio[fecha_hora] PASSED [ 61%]
+tests/test_validaciones.py::test_rechaza_cita_sin_campo_obligatorio[motivo] PASSED [ 66%]
+tests/test_validaciones.py::test_acepta_nombre_y_motivo_en_el_limite_de_longitud PASSED [ 72%]
+tests/test_validaciones.py::test_id_no_numerico_devuelve_422 PASSED      [ 77%]
+tests/test_validaciones.py::test_listar_citas_las_devuelve_ordenadas_por_id PASSED [ 83%]
+tests/test_validaciones.py::test_health_devuelve_503_si_la_base_de_datos_no_responde PASSED [ 88%]
+tests/test_validaciones.py::test_arranque_reintenta_mientras_la_base_de_datos_no_esta_lista PASSED [ 94%]
+tests/test_validaciones.py::test_arranque_falla_si_se_agotan_los_reintentos PASSED [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---------------- generated xml file: /code/reportes/pruebas.xml ----------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+app/__init__.py       0      0   100%
+app/database.py      22      0   100%
+app/main.py          58      0   100%
+-----------------------------------------------
+TOTAL                80      0   100%
+Coverage XML written to file /code/reportes/cobertura.xml
+Required test coverage of 80% reached. Total coverage: 100.00%
+======================== 18 passed, 1 warning in 1.27s =========================
+
+===== 6. Prueba de humo =====
+[humo] /health responde: {'estado': 'ok'}
+[humo] cita 6 creada y consultada: el contenedor de la API funciona
+
+Integración exitosa: imagen construida, lint sin errores, pruebas y prueba de humo en verde.
+
+===== Limpieza =====
+EXIT=0
