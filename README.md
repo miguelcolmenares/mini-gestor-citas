@@ -11,15 +11,20 @@ mini-gestor-citas/
 ├── app/
 │   ├── main.py           # endpoints de la API (FastAPI)
 │   └── database.py       # conexión a PostgreSQL y modelo Cita
-├── scripts/              # ejemplos de citas, script de todas las fases y prueba de humo
+├── scripts/              # ejemplos de citas, script de las fases de la Entrega 1,
+│                         # ci.sh (pipeline de los servicios en la nube) y prueba de humo
 ├── tests/                # pruebas de la API (pytest)
 ├── jenkins/              # imagen de Jenkins con Docker CLI y plugins
-├── docs/                 # documento de implementación de Jenkins
+├── docs/                 # documentos de las entregas (Word y PDF), ver "Documentos"
+├── .github/workflows/    # GitHub Actions (ci.yml)
 ├── requirements.txt      # dependencias de Python
 ├── requirements-test.txt # dependencias de pruebas y lint
 ├── ruff.toml             # reglas del lint
-├── Jenkinsfile           # pipeline de integración continua
+├── Jenkinsfile           # pipeline de integración continua (Jenkins)
+├── .travis.yml           # pipeline de Travis CI
+├── codeship-*.yml        # configuración de Codeship (servicio retirado, solo referencia)
 ├── Dockerfile            # imagen propia de la API
+├── Dockerfile.test       # imagen de pruebas y lint (se construye sobre la de la API)
 ├── docker-compose.yml    # API + PostgreSQL con un solo comando
 ├── .env.example          # variables de entorno de ejemplo
 └── README.md
@@ -79,7 +84,7 @@ Como Jenkins corre en un computador local, GitHub no le puede avisar con un webh
 
 En total son 18 pruebas y cubren el 100 % del código de `app/`.
 
-El documento con las características requeridas para la implementación de Jenkins está en `docs/`.
+Los documentos de las entregas están en `docs/` (lista en la sección "Documentos").
 
 ### Correr las pruebas sin Jenkins
 
@@ -128,13 +133,13 @@ Una compuerta de calidad es una regla que detiene el pipeline cuando el código 
 
 ### Resultados de la ejecución
 
-Pipeline ejecutado en **Jenkins 2.580.2** (LTS, Java 21) sobre Docker Desktop:
+Pipeline ejecutado en **Jenkins 2.580.2** (LTS, Java 21) sobre Docker Desktop. La ejecución que se documentó en la Entrega 2, todavía sin la etapa 7:
 
 - Las **6 etapas en verde**, en aproximadamente 1 min 16 s.
 - **18 pruebas exitosas**, 0 fallidas y 0 omitidas (5 de `test_api` y 13 de `test_validaciones`).
 - **Cobertura del 100 %** del código de `app/`.
 
-Las capturas de estas ejecuciones están en la sección de evidencias del documento de `docs/`.
+Con la prueba de humo (etapa 7) ya integrada, el pipeline completo se volvió a ejecutar sobre `main`: las **7 etapas en verde**, las mismas 18 pruebas, cobertura del 100 % y los mensajes `[humo]`. Las capturas están en los documentos de `docs/`.
 
 ### Correr el lint y las pruebas sin Jenkins
 
@@ -184,3 +189,13 @@ bash scripts/ci.sh
 ```
 
 Termina en verde si todo pasa y en rojo (código 1) si falla cualquier etapa. Los reportes de pruebas y cobertura quedan en `reportes/`.
+
+## Documentos
+
+Todos los documentos de las entregas están en `docs/`:
+
+| Archivo | Entrega | Contenido |
+| --- | --- | --- |
+| `Entrega1_Integracion_Continua_Docker_APA.docx` | 1 | Docker, API y base de datos en contenedores |
+| `Implementacion_Jenkins_Mini_Gestor_Citas.docx` | 2 | Características requeridas para implementar Jenkins |
+| `Entrega3_Integracion_Continua_APA.docx` y `.pdf` | 3 | Comparación de Jenkins, Travis CI, GitHub Actions y Codeship, con evidencias |

@@ -13,7 +13,9 @@ venv/
 .vscode/
 *.log
 
-evidencia/
+# Evidencias locales: solo se suben las de la Entrega 3
+evidencia/*
+!evidencia/entrega3/
 
 # Reportes de pruebas que genera Jenkins
 reportes/
